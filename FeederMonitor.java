@@ -15,9 +15,10 @@ public class FeederMonitor {
     private final List<Chicken> chickens = new ArrayList<>();
     private final HistoryRecorder recorder;
     private final int duration;
-    private int now = 0, pending = 0, alive = 0;
+    private volatile int now = 0;
+    private int pending = 0, alive = 0;
     private volatile boolean ended = false;
-    public int deaths = 0, preemptions = 0;
+    public volatile int deaths = 0, preemptions = 0;   // GUI (EDT) kilitsiz okur
     public final List<String> events = Collections.synchronizedList(new ArrayList<>());
 
     public FeederMonitor(int duration, int n) {

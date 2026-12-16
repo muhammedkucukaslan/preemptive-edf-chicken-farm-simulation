@@ -12,8 +12,16 @@ public class Main {
     static final int DURATION = 90;
     // {C, T, S}
     static final int[][] DATA = {
-        {15,20,25},{4,15,6},{12,25,22},{5,12,7},{15,30,28},
-        {6,18,8},{10,22,15},{3,10,4},{14,28,24},{7,19,10}};
+        /* Tavuk 0 */ {14,5,6},
+        /* Tavuk 1 */ {6,5,4},
+        /* Tavuk 2 */ {12,6,7},
+        /* Tavuk 3 */ {5,5,3},
+        /* Tavuk 4 */ {15,4,6},
+        /* Tavuk 5 */ {7,6,4},
+        /* Tavuk 6 */ {10,4,3},
+        /* Tavuk 7 */ {4,4,3},
+        /* Tavuk 8 */ {12,5,5},
+        /* Tavuk 9 */ {7,5,4}};
 
     public static void main(String[] args) throws Exception {
         boolean modified = false, headless = false; long tick = 1000; String out = "grafik.png";
@@ -32,9 +40,8 @@ public class Main {
         if (!headless) SwingUtilities.invokeLater(() -> new MainFrame(m).setVisible(true));
         m.getChickens().forEach(Thread::start);
 
-        Thread clock = new Thread(() -> m.runClock(1000L), "Saat");
         final long t = tick;
-        clock = new Thread(() -> m.runClock(t), "Saat");
+        Thread clock = new Thread(() -> m.runClock(t), "Saat");
         clock.start(); clock.join();
 
         ChartPanel cp = new ChartPanel(m.history().data, m.getChickens());   // PNG kaydı

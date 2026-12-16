@@ -58,12 +58,8 @@ public class Chicken extends Thread {
                     state = ChickenState.FULL;
                     fullLeft = T;
                     m.log(now, "Tavuk " + id + " tam doydu");
-                } else if (--hungerLeft <= 0) {
-                    m.eating.remove(this);
-                    state = ChickenState.DEAD;
-                    m.deaths++;
-                    m.log(now, "*** Tavuk " + id + " YEMEK YERKEN AÇLIKTAN ÖLDÜ (" + eaten + "/" + C + ") ***");
                 }
+                // Yemlikteki tavuk ölmez: açlık sayacı (hungerLeft) yemek yerken durur.
             }
             default -> { }
         }
